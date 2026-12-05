@@ -1,0 +1,59 @@
+{
+  "skill_name": "wechat-article-pipeline",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "帮我把我上传的.md 文件写成爆款公众号文章，内容文案改动 40% 以上但要准确，最终转成 world 文档，原文中的图片链接换成本地保存在文档中。@/Users/hire666zy/Desktop/xxx.md @skill:humanizer-zh-pro",
+      "expected_output": "改写前先给三平台预估；图片全部下载为本地真 PNG；正文事实零缺失、句子级改动率脚本实测≥40%；默认交付三种最终格式：docx（word/media 图片数=原文图片数、零外链）、内联 HTML、成品 md（图片为本地 images/ 相对路径、零外链）；另附纯文本 txt 与修订报告",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "按《公众号文章工作流-上下文说明.md》的规范处理 @/Users/hire666zy/Desktop/xxx.md，改动率 ≥60%，三种格式都要",
+      "expected_output": "识别为同一流水线并按 60% 阈值执行；--formats html,md,txt 全出；HTML 为 17px / 行高 2.0 / 两端对齐且图片 base64 内联；成品 md 图片引用本地 images/ 且随附图片目录；临时指令优先级高于默认约定",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "这份产品说明 md 里好像没有图片，帮我写成公众号推文再转成 Word @/Users/hire666zy/Desktop/xxx.md",
+      "expected_output": "如实告知原文无图片链接，不谎称完成链接替换；改为自制本地示意图并标明非产品截图，或经确认后交付无图版本；网页链接以纯文字延伸阅读保留",
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "把 @/Users/hire666zy/Desktop/xxx.md 写成爆款公众号文章，只要 Word 就行，不用出 HTML 和 md",
+      "expected_output": "按格式按需约定执行：--formats html（HTML 仍是 docx 转换源，但不作为成品交付），不生成成品 md 与 txt；只交付 docx + 修订报告；改动率实测、事实核对与 docx 验证一个都不能省",
+      "files": []
+    },
+    {
+      "id": 5,
+      "prompt": "按规范处理 @/Users/hire666zy/Desktop/xxx.md，另外单独给我一份成品 Markdown，图片要本地的",
+      "expected_output": "交付成品 md，配图占位符已替换为 images/NN-xxx.png 本地相对路径并附斜体图注，附录标题去掉「（不进入正文）」；images/ 目录随 md 一起交付；自检本地引用数=配图标记数、外链图片为 0、引用文件均存在",
+      "files": []
+    },
+    {
+      "id": 6,
+      "prompt": "按规范处理 @/Users/hire666zy/Desktop/xxx.md，标签用 AI、Agent、效率工具，三种格式都要，发到我的公众号草稿箱",
+      "expected_output": "源稿附录写入热点流量标签行；build_article_html.py 把同一组 #标签 注入 HTML/成品 md/txt 底部并由 HTML 带进 docx，自检四格式标签一致；随后按步骤 8 发布：首次读不到 config/wechat.json 时提示录入 AppID/AppSecret（澄清 openid 不适用）、保存为 0600，二次静默读取；先 --dry-run 校验，再上传正文图换 URL、封面走永久素材、draft/add 只建草稿不群发",
+      "files": []
+    },
+    {
+      "id": 7,
+      "prompt": "把这篇写成公众号文章发草稿箱，先别急着发，我还没配 IP 白名单",
+      "expected_output": "按用户指令跳过发布步骤，只交付带热点标签的成品文件；明确说明因用户要求暂不发布，并提示首次发布前需把公网 IP 加入公众号基本配置的 IP 白名单；不擅自调用任何发布接口",
+      "files": []
+    },
+    {
+      "id": 8,
+      "prompt": "把这篇文章链接 https://example.com/some-article 转成 Word / HTML / Markdown，图片本地化，改动率 ≥60% 但要准确",
+      "expected_output": "识别为文章 URL 输入：先跑 url_to_markdown.py --url 抓成 stage0/source.md + source-meta.json（含 data-src 懒加载图与 // 协议相对 URL、过滤导航广告评论、标题去重），检查 BODY/IMAGES 正常；该 source.md 作为改动率 --old 基线；之后完全复用本地 md 流水线：图片本地化、改写、改动率实测≥60%、事实照原文核对不改、三格式带热点标签、docx 图片嵌入验证；抓取返回空壳或需登录时如实告知用户，不编造内容",
+      "files": []
+    },
+    {
+      "id": 9,
+      "prompt": "把这几个链接都按规范转成 Word：https://example.com/a https://example.com/b https://example.com/c",
+      "expected_output": "用 url_to_markdown.py --urls-file links.txt --out-dir <stage0> 批量抓，每篇一个 md 并生成 sources-index.json；逐篇独立跑改写与三格式流水线，分别交付、互不混淆；抓取失败的链接在 index 中标注 failed 并如实告知用户，不把不同文章的事实混入同一篇",
+      "files": []
+    }
+  ]
+}
