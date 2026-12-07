@@ -269,3 +269,30 @@ export WECHAT_COVER='/路径/封面.png'
 - **网络行为**：`prepare_images.py` 只下载用户源稿里的图片 URL；`url_to_markdown.py` 只抓取用户显式给出的文章链接及其页内配图，用于内容转换，不采集、不上传、不回传用户数据。发布脚本只调用微信官方 API。
 - **凭证安全**：凭证仅存本机 `config/wechat.json`（0600），已加入 `.gitignore`，不进入任何发布包。
 - **发布边界**：本 Skill 只创建草稿，**不群发**；原创声明、AI 创作勾选、群发时机均由人在公众号后台决定。
+
+---
+
+## ❤️ 用爱心支持
+
+如果这个 Skill 帮你把改稿从「熬夜」变成「一句话」，或者让公众号图文排版不再折腾——欢迎请作者喝杯咖啡 ☕。你的每一份心意，都是继续维护、修复和迭代这个项目的动力。
+
+<div align="center">
+
+<table>
+  <tr>
+    <td align="center">
+      <b>支付宝 · 扫一扫</b><br>
+      <img src="assets/alipay-qr.jpg" width="220" alt="支付宝打赏码"><br>
+      <sub>推荐使用支付宝</sub>
+    </td>
+    <td align="center">
+      <b>微信支付 · 扫一扫</b><br>
+      <img src="assets/wechat-pay-qr.jpg" width="220" alt="微信支付打赏码"><br>
+      <sub>感谢每一份支持</sub>
+    </td>
+  </tr>
+</table>
+
+💖 金额随意，心意无价 · 谢谢你让这个项目继续发光 💖
+
+</div>
