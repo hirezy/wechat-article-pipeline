@@ -60,6 +60,24 @@ flowchart TD
 
 ### 安装
 
+提供两种方式，**强烈推荐方式一（从 SkillHub 在线安装）**：由官方平台统一分发，拿到的版本更全、更完整，也不会漏文件。
+
+#### 方式一（⭐ 推荐）｜从 SkillHub 在线安装
+
+把下面这段提示词复制后发送给你的 AI，它会自动按 SkillHub 官方流程把这个 Skill 安装好：
+
+```
+请根据 https://skillhub.cn/install/skillhub.md，安装 @user_09b4363d/wechat-article-pipeline-hire666zy。
+```
+
+为什么优先选这种方式：
+
+- **版本更全**：以 SkillHub 上发布的最新版为准，`scripts/`、`references/`、`evals/` 和全部文档一次装齐，不会像手动克隆那样漏文件或拿到旧版。
+- **更完整、可持续更新**：后续作者迭代升级（新脚本、新格式、错误码修复），直接从 SkillHub 重装 / 升级即可，不用自己盯着仓库手动同步。
+- **省心**：不需要 clone 仓库、记路径、管目录结构，AI 自动完成安装与校验。
+
+#### 方式二｜本地手动安装（离线备选）
+
 把本仓库放到 WorkBuddy 用户级 Skill 目录，重启对话即可识别：
 
 ```bash
@@ -71,6 +89,8 @@ flowchart TD
 ├── evals/                   # 触发测试用例
 └── config/                  # 运行时生成凭证（不会随仓库分发）
 ```
+
+适合离线环境、或打算自己改源码的场景；缺点是版本需自行跟进，容易落后于 SkillHub 上的最新版。
 
 运行时依赖：Python 3（脚本只用标准库）、macOS `sips`（图片转真 PNG 与缩放）、`workbuddy-docx` 插件里的 `convert_doc.py`（HTML→Word，路径含版本号，脚本动态查找）。公众号发布只需 Python 标准库。
 

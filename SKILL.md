@@ -1,6 +1,6 @@
 ---
 name: wechat-article-pipeline
-version: 1.3.0
+version: 1.4.0
 display_name: "公众号爆款文章流水线（md / 文章链接 → Word / HTML / Markdown → 微信草稿箱）"
 display_name_en: "Markdown or URL to WeChat viral article + Word/HTML/Markdown + draft publishing"
 description: |
@@ -145,7 +145,7 @@ python3 scripts/build_article_html.py --draft ... --images ... --out ...
 python3 scripts/build_article_html.py --draft ... --images ... --out ... --tags "AI,Agent,效率工具"
 ```
 
-HTML 渲染为浅蓝底 `#标签` 行，成品 md 为文末加粗行，txt 为纯文本行，Word 随 HTML 转换自动带上。自检会逐格式核对标签一致，任何一格 MISS 都要回查源稿。
+四种成品底部统一为一行纯标签串（形如 `#ComfyUI #Comfy桌面版 #AI绘画`，标签间空格分隔），**不加「热点标签：」前缀、不加粗**。HTML 渲染为浅蓝底，md/txt 为纯文本行，Word 随 HTML 转换自动带上。注意 `热点流量标签：` 只出现在源稿附录配置行（作为输入标记），不会输出到成品。自检会逐格式核对标签一致，任何一格 MISS 都要回查源稿。
 
 ### 6. 转 Word 并验证
 

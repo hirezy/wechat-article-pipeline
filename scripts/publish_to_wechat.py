@@ -201,9 +201,9 @@ def main():
         print(f"ERROR: HTML 不存在: {args.html}", file=sys.stderr)
         return 2
     html = open(args.html, encoding="utf-8").read()
-    if len(html) > 900 * 1024:
-        print("ERROR: HTML 超过 1MB（微信正文上限），请减少图片数量或压缩。", file=sys.stderr)
-        return 2
+    # 不要用原始 HTML 体积判断微信正文是否超限：base64 内联图会让 HTML 轻松超过
+    # 1MB，但上传后每张图只占一个简短的 mmbiz URL。真正的上限按图片替换后的
+    # 正文字符数判断（见下方 estimated / len(out_html)），前置体积检查会误伤多图文章。
 
     cfg, cfg_path, is_new = ensure_config(args.config)
     if not cfg:
