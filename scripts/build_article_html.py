@@ -128,7 +128,8 @@ def inline(t):
 
 
 def tag_line_text(tags):
-    return "热点标签：" + " ".join(tags)
+    # Plain hashtag line only — no "热点标签：" prefix. e.g. "#A #B #C"
+    return " ".join(tags)
 
 
 def build_plain_text(B, A, tags):
@@ -233,7 +234,7 @@ def build_markdown(md_text, imgs, tags, body_text):
             ln = re.sub(r"[（(]不进入正文[）)]", "", ln)
         out.append(ln)
     out.append("")
-    out.append("**" + tag_line_text(tags) + "**")
+    out.append(tag_line_text(tags))
     return "\n".join(out).rstrip() + "\n", unresolved
 
 
@@ -367,9 +368,9 @@ def main():
     if "txt" in formats:
         p = os.path.join(args.out, args.txt_name)
         txt = open(p, encoding="utf-8").read()
-        # Strip the intentional tag line before checking for markdown residue:
-        # '#标签' in '热点标签：#A #B' is a WeChat hashtag, not a markdown heading.
-        scanned = re.sub(r"^热点标签：.*$", "", txt, flags=re.M)
+        # Strip the intentional hashtag line before checking for markdown residue:
+        # a bottom line of '#A #B' is a WeChat hashtag, not a markdown heading.
+        scanned = re.sub(r"^#\S+(?:\s+#\S+)*$", "", txt, flags=re.M)
         leftover = re.findall(r"\*\*|^#{1,6}\s|［配图|★|^---", scanned, re.M)
         print(f"  纯文本残留 markdown: {leftover[:5] or '无'}")
         ok &= not leftover
