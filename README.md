@@ -1,5 +1,7 @@
 # wechat-article-pipeline
 
+![wechat-article-pipeline 项目图标](assets/icon.png)
+
 > 把一份 `.md` 文档或一个文章链接，变成**事实准确、去 AI 味、图文并茂、带热点标签**的公众号爆款文章，一次产出 Word / HTML / Markdown，并可自动发布到微信公众号**草稿箱**。
 
 这是一个 [WorkBuddy](https://www.workbuddy.cn/) 用户级 Skill（v1.4.0）。你不需要写代码、不需要装依赖——在对话里 @ 它、说一句话，它自己跑完整条流水线。
@@ -21,25 +23,25 @@
 
 ```mermaid
 flowchart TD
-    A[输入源] -->|本地 .md| B[stage0/source.md]
-    A -->|文章 URL| C[url_to_markdown.py<br/>抓正文/过滤广告评论/保留配图]
+    A["输入源"] -->|本地 md| B["stage0/source.md"]
+    A -->|文章 URL| C["url_to_markdown.py 抓正文 / 过滤广告评论 / 保留配图"]
     C --> B
 
-    B --> D[盘点图片与网页链接]
-    D --> E[prepare_images.py<br/>下载 → 转真 PNG → 缩放到 1200px]
-    E --> F[写正文<br/>重组动线 + 去 AI 味 + 事实核对]
-    F --> G[measure_rewrite_rate.py<br/>实测改动率，未达标继续改]
-    G --> H{达标?}
+    B --> D["盘点图片与网页链接"]
+    D --> E["prepare_images.py 下载 → 转真 PNG → 缩放到 1200px"]
+    E --> F["写正文 重组动线 + 去 AI 味 + 事实核对"]
+    F --> G["measure_rewrite_rate.py 实测改动率"]
+    G --> H{"达标?"}
     H -->|否| F
-    H -->|是| I[build_article_html.py<br/>生成 HTML / 成品 md / txt / images]
-    I --> J[统一注入文末热点流量标签]
-    J --> K[convert_doc.py<br/>HTML → Word]
-    K --> L[verify_docx.py<br/>验证图片嵌入与正文完整性]
-    L --> M[交付 Word / HTML / md / 报告]
-    M --> N{发草稿箱?}
-    N -->|默认：发| O[publish_to_wechat.py<br/>正文图→微信URL，封面→永久素材<br/>POST draft/add]
-    N -->|说"先别发"| P[结束，只给文件]
-    O --> Q[草稿箱待人工确认<br/>不群发]
+    H -->|是| I["build_article_html.py 生成 HTML / 成品 md / txt / images"]
+    I --> J["统一注入文末热点流量标签"]
+    J --> K["convert_doc.py HTML → Word"]
+    K --> L["verify_docx.py 验证图片嵌入与正文完整性"]
+    L --> M["交付 Word / HTML / md / 报告"]
+    M --> N{"发草稿箱?"}
+    N -->|默认 发| O["publish_to_wechat.py 正文图转微信 URL / 封面转永久素材 / POST draft/add"]
+    N -->|先别发| P["结束 只给文件"]
+    O --> Q["草稿箱待人工确认 不群发"]
 ```
 
 ### 三种主交付物
